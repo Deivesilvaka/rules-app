@@ -3,6 +3,7 @@ import { AppController } from '@src/app.controller';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ScheduleModule } from '@nestjs/schedule';
 import { dataSourceOptions } from '@src/config/dataSource';
 import { ThrottlerProvider } from '@src/shared/providers/throttler/throttler.provider';
 import { UserModule } from '@src/users/users.module';
@@ -11,6 +12,7 @@ import { JWTProvider } from '@src/shared/providers/jwt/jwt.provider';
 import { AccountGuardProvider } from '@shared/providers/account-guard/account-guard.provider';
 import { AppService } from '@src/app.service';
 import { VerificationModule } from '@src/verification/verification.module';
+import { JobPostingsModule } from '@src/job-postings/job-postings.module';
 
 @Module({
   imports: [
@@ -27,9 +29,11 @@ import { VerificationModule } from '@src/verification/verification.module';
         limit: 30,
       },
     ]),
+    ScheduleModule.forRoot(),
     UserModule,
     AuthModule,
     VerificationModule,
+    JobPostingsModule,
   ],
   controllers: [AppController],
   providers: [ThrottlerProvider, JWTProvider, AccountGuardProvider, AppService],

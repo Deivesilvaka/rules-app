@@ -12,6 +12,10 @@ export class TechnologyService {
     private readonly technologyRepository: Repository<TechnologyEntity>,
   ) {}
 
+  async findAll(): Promise<TechnologyEntity[]> {
+    return this.technologyRepository.find();
+  }
+
   async resolveTechnologies(names: string[] = []): Promise<TechnologyEntity[]> {
     const normalizedNames = [
       ...new Set(
